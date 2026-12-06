@@ -11,7 +11,7 @@ Kai Liu 的个人网站。
 - HTML / CSS
 - Node.js 24
 - npm
-- Cloudflare Pages（计划部署）
+- Cloudflare Pages / 阿里云 ECS
 
 ## 本地开发
 
@@ -49,11 +49,20 @@ npm run build
 - 输出目录：`dist`
 - Node.js：24
 
-注意：Astro 新版本尚未正式发布到线上。
+国际版已部署，国内版已完成内部预览，待备案后正式上线。
 
 ## 开发状态
 
 目前已完成基础工程初始化、公共组件、
 响应式首页和基础 SEO 配置。
 
-内容页面与正式上线将在后续阶段完成。
+已完成 About 页面、国内外双环境部署及系统深浅色适配。
+
+## 工程文档
+
+- [文档索引](docs/README.md)
+- [技术架构](docs/architecture.md)
+- [开发规范](docs/development.md)
+- [部署说明](docs/deployment.md)
+- [运维说明](docs/operations.md)
+- [设计规范](docs/design.md)

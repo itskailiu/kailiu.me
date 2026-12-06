@@ -1,0 +1,82 @@
+# AI 工程开发规范
+
+## 基本原则
+
+- 修改前先理解项目现有架构与实际需求。
+- 阅读 README.md、CHANGELOG.md 及相关 docs 文档。
+- 遵循 docs/development.md 中的工程规范。
+- 优先维护现有架构，避免过度设计。
+- 不擅自扩大修改范围。
+
+## Git 与版本管理
+
+- 开始工作前检查分支及工作区状态。
+- 功能开发和重构使用独立分支。
+- 不覆盖用户已有的未提交修改。
+- 每次提交围绕一个明确目标。
+- 提交前检查代码差异与暂存范围。
+- 未经用户授权不得合并、推送或发布。
+- 禁止擅自强制推送、删除分支或重写历史。
+- 已发布的错误修改优先使用 git revert 回滚。
+
+## 文档维护
+
+- 重要功能变更同步更新 CHANGELOG.md。
+- 架构变化同步更新 architecture.md。
+- 部署变化同步更新 deployment.md。
+- 安全机制变化同步更新 security.md。
+- 视觉变化同步更新 design.md。
+- 重大技术决策记录于 docs/decisions/。
+- 重大工程改造记录于 docs/changes/。
+- 独立事项说明记录于 docs/notes/。
+- 历史技术文档归档至 docs/archive/。
+- 不将计划中的功能描述为已完成。
+- 不虚构测试结果或部署状态。
+
+## 测试与验收
+
+- 根据修改范围执行实际测试。
+- 验证适用的国内外构建环境。
+- 检查页面、链接、资源及交互。
+- 明确说明未执行的测试和已知限制。
+- 构建失败时不得直接发布。
+
+## 安全约束
+
+- 不读取或暴露不必要的私人内容。
+- 不提交密码、私钥、令牌及真实环境变量。
+- 不擅自调整访问控制和认证机制。
+- 不直接修改服务器部署产物。
+- 不直接修改 dist、dist-cn 或 node_modules。
+
+## 项目专属约束
+
+- 保持个人主页简洁的视觉设计。
+- 保留系统深浅色自动适配。
+- 通过全局 CSS 变量维护颜色。
+- 同时验证国内外构建及 BASE_URL。
+
+## 原有开发指引
+
+## Development
+
+When starting the dev server, use background mode:
+
+```
+astro dev --background
+```
+
+Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+
+## Documentation
+
+Full documentation: https://docs.astro.build
+
+Consult these guides before working on related tasks:
+
+- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
+- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
+- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
+- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
+- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
+- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)

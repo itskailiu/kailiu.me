@@ -18,8 +18,6 @@ dist/
 
 # Local editor and optional template guidance
 .vscode/
-AGENTS.md
-CLAUDE.md
 
 # China build output
 dist-cn/
