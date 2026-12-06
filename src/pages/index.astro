@@ -90,7 +90,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-size: 22px;
     font-weight: 400;
     line-height: 1.8;
-    color: #778294;
+    color: var(--color-secondary);
 
     white-space: nowrap;
 
@@ -114,7 +114,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     font-size: 16px;
     font-weight: 600;
-    color: #4268d6;
+    color: var(--color-accent);
 
     transition: color .2s ease;
   }
@@ -127,7 +127,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .about-link:hover {
-    color: #304fb0;
+    color: var(--color-accent-hover);
   }
 
   .about-link:hover .arrow {
@@ -135,7 +135,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .about-link:focus-visible {
-    outline: 2px solid #4268d6;
+    outline: 2px solid var(--color-accent);
     outline-offset: 6px;
     border-radius: 3px;
   }
