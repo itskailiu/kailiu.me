@@ -9,9 +9,14 @@
 
     npm run build
     DEPLOY_TARGET=cn npm run build
+    DEPLOY_TARGET=cn npm run preview -- --host 127.0.0.1
     git diff --check
 
+国内预览从对应的带前缀路径进入。Astro 预览用于校验构建及导航，线上身份认证、域名和入口设置按对应平台验证。
+
 ## 部署检查
+
+常规发布由现有流水线完成，首先在平台核对提交和任务状态。若国内构建或同步失败，再核对工作流具体步骤、部署账户目录及 Nginx 路径配置。
 
     gh run list --workflow deploy-cn.yml --limit 5
 
@@ -22,8 +27,12 @@
 - 检查最近一次 Git 提交。
 - 检查构建及部署日志。
 - 检查 BASE_URL 与资源路径。
-- 检查实际部署版本。
+- 检查实际部署版本。工作流的 rsync 无 `--delete`，删除或更换路由和资源后需核对远端旧文件。
 - 检查浏览器缓存及系统外观设置。
+
+## 仓库与依赖
+
+已忽略 `.env`、`.env.*`、`.dev.vars*` 和 `.wrangler/`，`.env.example` 仅保存占位示例。 构建目录及 `node_modules/` 已忽略。部署凭证由工作流的 Secrets 注入，VCS 忽略规则仅约束未跟踪文件。依赖以 lockfile 安装，发版需要依赖安全结论时查询可访问的公告或 npm registry。
 
 ## 版本回滚
 

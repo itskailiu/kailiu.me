@@ -37,3 +37,10 @@
 - 系统外观切换后页面自动响应。
 - 桌面及移动端布局正常。
 - 国内外版本视觉表现一致。
+
+## 实际样式与适配细节
+
+- 使用 `--color-secondary`、`--color-muted`、`--color-tertiary` 分别对应表中的次级、弱化和辅助文字。背景及文字由全局样式继承，局部交互样式由各组件和页面维护。
+- 系统字体栈为 `-apple-system`、`BlinkMacSystemFont`、Segoe UI 及无衬线回退。容器最大 1120px，760px 及以下收窄横向留白、页眉和页面内容，480px 及以下页脚允许换行。
+- 首页 `titleEnter` 分别作用于问候和姓名，`subtitleEnter` 延迟显示副标题。减少动态效果时直接显示标题及副标题，并取消首页箭头及 About 链接过渡。全局 CSS 仍声明平滑滚动。
+- `BaseLayout.astro` 配置了带媒体查询的浅深两条 `theme-color`，根节点 `color-scheme` 适配浏览器默认呈现。SVG favicon 保持固定蓝白色。当前页面以链接为主，未使用需要额外主题样式的表单控件。

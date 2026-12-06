@@ -2,7 +2,7 @@
 
 Kai Liu 的个人网站。
 
-基于 Astro 构建的静态网站，用于展示个人信息、技术项目、学习笔记与文章。
+基于 Astro 构建的静态网站，目前提供个人主页和 About 页面，后者通往 Dev 与 Ours。
 
 ## 技术栈
 
@@ -41,22 +41,9 @@ npm run build
 - `src/styles/`：全局样式
 - `public/`：静态资源
 
-## 部署配置
+## 两端构建
 
-- 网站：https://kailiu.me
-- 平台：Cloudflare Pages
-- 构建命令：`npm run build`
-- 输出目录：`dist`
-- Node.js：24
-
-国际版已部署，国内版已完成内部预览，待备案后正式上线。
-
-## 开发状态
-
-目前已完成基础工程初始化、公共组件、
-响应式首页和基础 SEO 配置。
-
-已完成 About 页面、国内外双环境部署及系统深浅色适配。
+国际版输出至 `dist/`。国内版执行 `DEPLOY_TARGET=cn npm run build`，输出至 `dist-cn/`，部署前缀为 `/me/`。平台配置及证据范围见[部署说明](docs/deployment.md)。
 
 ## 工程文档
 

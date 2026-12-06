@@ -1,28 +1,15 @@
-# 工程文档管理
+# 工程文档
 
-## 文档分类
-
-| 文件或目录 | 职责 |
+| 文档 | 职责 |
 |---|---|
-| architecture.md | 技术架构与模块职责 |
-| development.md | 开发与版本管理规范 |
-| deployment.md | 部署流程与环境配置 |
-| operations.md | 运维、故障排查与回滚 |
-| security.md | 安全机制与访问控制 |
-| design.md | 视觉设计与交互规范 |
-| decisions/ | 重要技术决策及原因 |
-| changes/ | 重大功能与工程变更记录 |
-| notes/ | 其他需要独立说明的事项 |
-| archive/ | 历史技术文档与存档 |
+| [architecture](architecture.md) | 技术架构及模块职责 |
+| [development](development.md) | 本地开发、Git 与版本管理 |
+| [deployment](deployment.md) | 构建、部署和外部配置证据 |
+| [operations](operations.md) | 验证、排错与回滚 |
+| [design](design.md) | 视觉设计、主题和响应式 |
 
-按实际需求建立文档，不创建无实际内容的文件。
+变更先更新负责该技术事实的文档。普通修改通过 Git 提交追踪，重要变更记入 [CHANGELOG](../CHANGELOG.md)。独立记录仅在有持续维护价值时放入 `decisions/`、`changes/` 或 `notes/`。历史材料保留当时上下文，现行工程以源码和上表为准。
 
-## 管理原则
+## 历史归档
 
-- 技术文档与源码共同纳入 Git 管理。
-- 文档必须与当前实际实现保持一致。
-- 普通修改通过 Git Commit 记录。
-- 重要变更同步更新 CHANGELOG.md。
-- 重大改造建立独立专项记录。
-- 已失效的历史文档归档并注明时间。
-- 禁止记录密码、私钥、令牌及敏感个人信息。
+- [2026-10-15 项目交接记录](archive/2026-10-15-project-handoff.md) 保留当时的路径、部署和分支信息。

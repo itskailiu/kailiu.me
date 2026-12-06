@@ -11,7 +11,7 @@
 ## Git 与版本管理
 
 - 开始工作前检查分支及工作区状态。
-- 功能开发和重构使用独立分支。
+- 功能开发、重构及跨文档审计使用独立分支。
 - 不覆盖用户已有的未提交修改。
 - 每次提交围绕一个明确目标。
 - 提交前检查代码差异与暂存范围。
@@ -24,8 +24,7 @@
 - 重要功能变更同步更新 CHANGELOG.md。
 - 架构变化同步更新 architecture.md。
 - 部署变化同步更新 deployment.md。
-- 安全机制变化同步更新 security.md。
-- 视觉变化同步更新 design.md。
+- 安全或视觉机制变化时更新现行对应文档，参见 [文档索引](docs/README.md)。
 - 重大技术决策记录于 docs/decisions/。
 - 重大工程改造记录于 docs/changes/。
 - 独立事项说明记录于 docs/notes/。
@@ -46,6 +45,7 @@
 - 不读取或暴露不必要的私人内容。
 - 不提交密码、私钥、令牌及真实环境变量。
 - 不擅自调整访问控制和认证机制。
+- 日常修改从 Mac 本地仓库进入，经测试、文档更新及发布授权后推送，由现有流水线部署。
 - 不直接修改服务器部署产物。
 - 不直接修改 dist、dist-cn 或 node_modules。
 
@@ -56,17 +56,9 @@
 - 通过全局 CSS 变量维护颜色。
 - 同时验证国内外构建及 BASE_URL。
 
-## 原有开发指引
+## 本地开发
 
-## Development
-
-When starting the dev server, use background mode:
-
-```
-astro dev --background
-```
-
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+在仓库根目录运行 `npm run dev`。国内前缀测试使用 `DEPLOY_TARGET=cn npm run dev`。
 
 ## Documentation
 
