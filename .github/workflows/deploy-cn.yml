@@ -1,0 +1,79 @@
+name: Deploy Me to China
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-me-cn
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build China version
+        env:
+          DEPLOY_TARGET: cn
+        run: npm run build
+
+      - name: Validate build
+        run: |
+          test -s dist-cn/index.html
+          test -s dist-cn/about/index.html
+          test -s dist-cn/favicon.svg
+          test -s dist-cn/favicon.ico
+
+          echo "Build validation passed"
+
+      - name: Deploy to Alibaba Cloud ECS
+        env:
+          ECS_HOST: ${{ secrets.ECS_HOST }}
+          ECS_USER: ${{ secrets.ECS_USER }}
+          ECS_SSH_KEY: ${{ secrets.ECS_SSH_KEY }}
+          ECS_KNOWN_HOSTS: ${{ secrets.ECS_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+
+          key="$RUNNER_TEMP/ecs_deploy_key"
+          hosts="$RUNNER_TEMP/ecs_known_hosts"
+
+          trap 'rm -f "$key" "$hosts"' EXIT
+
+          umask 077
+
+          printf '%s\n' "$ECS_SSH_KEY" > "$key"
+          printf '%s\n' "$ECS_KNOWN_HOSTS" > "$hosts"
+
+          chmod 600 "$key" "$hosts"
+
+          ssh-keygen -F "$ECS_HOST" -f "$hosts" > /dev/null
+
+          rsync -rtv \
+            -e "ssh -i $key -o UserKnownHostsFile=$hosts -o GlobalKnownHostsFile=/dev/null -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15" \
+            dist-cn/ \
+            "$ECS_USER@$ECS_HOST:./"
+
+          echo "China deployment completed"

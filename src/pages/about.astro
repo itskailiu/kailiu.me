@@ -28,7 +28,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <nav class="links" aria-label="了解更多">
 
       <a
-        href="https://kailiu.dev"
+        href={import.meta.env.BASE_URL === "/" ? "https://kailiu.dev" : "/dev/"}
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -37,7 +37,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </a>
 
       <a
-        href="https://ours.page"
+        href={import.meta.env.BASE_URL === "/" ? "https://ours.page" : "/ours/"}
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -47,7 +47,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     </nav>
 
-    <a class="back-link" href="/">
+    <a class="back-link" href={import.meta.env.BASE_URL.replace(/\/$/, "") + "/"}>
       <span aria-hidden="true">←</span>
       返回首页
     </a>

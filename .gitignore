@@ -20,3 +20,6 @@ dist/
 .vscode/
 AGENTS.md
 CLAUDE.md
+
+# China build output
+dist-cn/

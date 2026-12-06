@@ -22,7 +22,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </p>
 
       <!-- 第三行：关于我 -->
-      <a class="about-link" href="/about/">
+      <a class="about-link" href={import.meta.env.BASE_URL.replace(/\/$/, "") + "/about/"}>
         <span>关于我</span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
