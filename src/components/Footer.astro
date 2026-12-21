@@ -8,32 +8,5 @@ const year = new Date().getFullYear();
   <a href="mailto:hello@kailiu.me" aria-label="发送电子邮件">
     Email ↗
   </a>
+  {import.meta.env.BASE_URL !== "/" && <a href="/">itskai.cn ↗</a>}
 </footer>
-
-<style>
-  .site-footer {
-    border-top: 1px solid var(--color-border);
-    padding: 30px 0 45px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    color: var(--color-muted);
-    font-size: 12px;
-  }
-
-  .site-footer a {
-    color: var(--color-tertiary);
-    text-decoration: none;
-  }
-
-  .site-footer a:hover {
-    color: var(--color-accent);
-  }
-
-  @media (max-width: 480px) {
-    .site-footer {
-      flex-wrap: wrap;
-    }
-  }
-</style>

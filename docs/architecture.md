@@ -4,10 +4,10 @@ Me 提供个人介绍和关联网站入口。两条实际页面路由为首页�
 
 | 源码 | 职责 |
 |---|---|
-| [src/pages/index.astro](../src/pages/index.astro) | 问候、首页入场动画及 About 入口 |
+| [src/pages/index.astro](../src/pages/index.astro) | 问候、姓名及 About 入口 |
 | [src/pages/about.astro](../src/pages/about.astro) | 个人简介、Dev 和 Ours 入口、返回首页 |
 | [src/layouts/BaseLayout.astro](../src/layouts/BaseLayout.astro) | 全局 CSS、公共页眉页脚、canonical、OG/Twitter 元数据、favicon 和主题色 |
-| [src/components](../src/components) | 页眉标识返回首页，页脚生成年份及邮件链接 |
+| [src/components](../src/components) | 页眉标识返回首页，页脚生成年份、邮件链接及国内门户返回链接 |
 | [src/styles/global.css](../src/styles/global.css) | 系统配色变量、字体、容器及基础样式 |
 | [public](../public) | 原样复制的 SVG/ICO 图标，布局显式引用 SVG |
 
