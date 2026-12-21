@@ -1,0 +1,35 @@
+
+<header class="site-header">
+  <a class="logo" href={import.meta.env.BASE_URL.replace(/\/$/, "") + "/"} aria-label="Kai Liu 首页">
+    Kai Liu<span>.</span>
+  </a>
+</header>
+
+<style>
+  .site-header {
+    height: 94px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .logo {
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+  }
+
+  .logo span {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 760px) {
+    .site-header {
+      height: 76px;
+    }
+
+    .logo {
+      font-size: 21px;
+    }
+  }
+</style>
