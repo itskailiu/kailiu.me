@@ -30,3 +30,5 @@
 ## 2026-12-22 国内核验
 
 [Actions 50847181776](https://github.com/itskailiu/kailiu.me/actions/runs/50847181776) 对应主分支 `ace888d`，执行成功。经生产机本地 HTTPS 检查，`/me/` 匿名返回 200。该检查不覆盖国际平台、浏览器交互或逐文件比对。
+
+国内发布跳过仅涉及 `docs/**`、根目录 Markdown 和 `.github/workflows/deploy-cn.yml` 的推送。正文等 src 文件仍触发。工作流变更可在 main 手动验证，Cloudflare 单独按平台设置执行。
