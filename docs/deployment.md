@@ -26,3 +26,7 @@
 2026-12-12 核对 `4f84bd2` 的 [国内发布记录](https://github.com/itskailiu/kailiu.me/actions/runs/47661970234) 为成功。国际与国内首页均可访问，国内首页显示“蒙ICP备2026014287号-1”并链接工信部。未直接核验 ECS 当前目录、账户限制和 Nginx 生效配置。
 
 推送 GitHub `main` 后两端独立运行。国内工作流未过滤文档路径。按同一提交核对平台状态，见[运维与回滚](operations.md)。
+
+## 2026-12-22 国内核验
+
+[Actions 50847181776](https://github.com/itskailiu/kailiu.me/actions/runs/50847181776) 对应主分支 `ace888d`，执行成功。经生产机本地 HTTPS 检查，`/me/` 匿名返回 200。该检查不覆盖国际平台、浏览器交互或逐文件比对。
