@@ -20,6 +20,8 @@ npm run dev
 
 默认访问 [本地首页](http://localhost:4321/) 和 [About](http://localhost:4321/about/)，端口以终端输出为准。停止开发服务器后运行 `npm run verify` 检查类型、测试及两端产物。`npm run preview:cn` 重新构建国内版，在预览地址的 `/me/` 下查看。
 
-## 从哪里改\n\n[首页](src/pages/index.astro)和 [About](src/pages/about.astro) 各自使用布局。改两页共用的标题输出、canonical、图标或主题色时查看 [PageHead](src/components/PageHead.astro)。
+## 从哪里改
+
+[首页](src/pages/index.astro)和 [About](src/pages/about.astro) 各自使用布局。改两页共用的标题输出、canonical、图标或主题色时查看 [PageHead](src/components/PageHead.astro)。
 
 [文档索引](docs/README.md) · [开发和测试](docs/development.md) · [部署](docs/deployment.md) · [更新记录](CHANGELOG.md)
