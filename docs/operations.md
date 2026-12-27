@@ -7,9 +7,8 @@
 
 ## 构建验证
 
-    npm run build
-    DEPLOY_TARGET=cn npm run build
-    DEPLOY_TARGET=cn npm run preview -- --host 127.0.0.1
+    npm run verify
+    npm run preview:cn -- --host 127.0.0.1
     git diff --check
 
 国内预览从对应的带前缀路径进入。Astro 预览用于校验构建及导航，线上身份认证、域名和入口设置按对应平台验证。
@@ -41,3 +40,7 @@
 重新测试、发布并验证两个部署环境。
 
 禁止直接修改服务器上的构建产物。
+
+## 路径变更
+
+对照变更前后的国内构建目录，检查改名或删除的页面、图片和带散列的资源。用 `git diff --name-status --diff-filter=DR main...HEAD` 辅助核对已提交的源码变化。现有同步保留远端多余文件，逐条确定旧链接应保留、重定向或下线。不要根据本地列表直接清空远端。

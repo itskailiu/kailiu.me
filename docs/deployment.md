@@ -7,7 +7,7 @@
 | 国际 | `npm run build` | `dist/` | `https://kailiu.me/` |
 | 国内 | `DEPLOY_TARGET=cn npm run build` | `dist-cn/` | `https://itskai.cn/me/` |
 
-`.node-version` 与国内 CI 选择 Node.js 24，`package.json` 的最低版本声明为 `>=22.12.0`。Astro 声明 `^7.3.8`，`package-lock.json` 锁定 `7.4.14`；该 Astro 包要求 Node.js `>=22.23.4`，高于项目声明下限。当前本地和国内 CI 使用 Node.js 24。用 `npm ci` 安装锁定依赖。
+`.node-version` 与国内 CI 选择 Node.js 24，`package.json` 的最低版本声明为 `>=22.23.4`。Astro 声明 `^7.3.8`，`package-lock.json` 锁定 `7.4.14`；该 Astro 包要求 Node.js `>=22.23.4`，与项目声明下限一致。当前本地和国内 CI 使用 Node.js 24。用 `npm ci` 安装锁定依赖。
 
 ## 国际部署
 
@@ -25,7 +25,7 @@
 
 2026-12-12 核对 `4f84bd2` 的 [国内发布记录](https://github.com/itskailiu/kailiu.me/actions/runs/47661970234) 为成功。国际与国内首页均可访问，国内首页显示“蒙ICP备2026014287号-1”并链接工信部。未直接核验 ECS 当前目录、账户限制和 Nginx 生效配置。
 
-推送 GitHub `main` 后两端独立运行。国内工作流未过滤文档路径。按同一提交核对平台状态，见[运维与回滚](operations.md)。
+推送 GitHub `main` 后两端独立运行。国内发布按下文的路径规则跳过纯文档变更。按同一提交核对平台状态，见[运维与回滚](operations.md)。
 
 ## 2026-12-22 国内核验
 

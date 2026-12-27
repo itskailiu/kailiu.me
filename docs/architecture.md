@@ -7,7 +7,8 @@ Me 提供个人介绍和关联网站入口。两条实际页面路由为首页�
 | [src/pages/index.astro](../src/pages/index.astro) | 问候、姓名及 About 入口 |
 | [src/pages/about.astro](../src/pages/about.astro) | 个人简介、Dev 和 Ours 入口、返回首页 |
 | [HomeLayout](../src/layouts/HomeLayout.astro) | 首页使用 HomeHeader、HomeFooter 与 [home-global.css](../src/styles/home-global.css)，页脚包含年份和邮件链接 |
-| [src/layouts/BaseLayout.astro](../src/layouts/BaseLayout.astro) | About 的 CSS、页眉页脚、canonical、OG/Twitter 元数据、favicon 和主题色 |
+| [src/layouts/BaseLayout.astro](../src/layouts/BaseLayout.astro) | About 的 CSS、页眉页脚 |
+| [PageHead](../src/components/PageHead.astro) | 首页与 About 共用的 canonical、OG/Twitter 元数据、favicon 和主题色 |
 | [src/components](../src/components) | 页眉标识返回首页，两个页脚均含年份和邮件，国内 About 页脚另有门户返回链接 |
 | [src/styles/global.css](../src/styles/global.css) | 系统配色变量、字体、容器及基础样式 |
 | [public](../public) | 原样复制的 SVG/ICO 图标，布局显式引用 SVG |

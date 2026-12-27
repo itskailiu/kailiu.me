@@ -1,9 +1,9 @@
 
 ---
-import BaseLayout from '../layouts/HomeLayout.astro';
+import HomeLayout from '../layouts/HomeLayout.astro';
 ---
 
-<BaseLayout
+<HomeLayout
   title="Kai Liu | 刘凯"
   description="刘凯（Kai Liu）的个人主页。"
 >
@@ -29,7 +29,7 @@ import BaseLayout from '../layouts/HomeLayout.astro';
 
     </section>
   </main>
-</BaseLayout>
+</HomeLayout>
 
 <style>
   /* 页面整体 */
@@ -72,10 +72,6 @@ import BaseLayout from '../layouts/HomeLayout.astro';
     animation: titleEnter 0.85s
       cubic-bezier(.22, 1, .36, 1)
       both;
-  }
-
-  .greeting {
-    animation-delay: 0s !important;
   }
 
   .name {
@@ -130,8 +126,10 @@ import BaseLayout from '../layouts/HomeLayout.astro';
     color: var(--color-accent-hover);
   }
 
-  .about-link:hover .arrow {
-    transform: translateX(5px);
+  @media (prefers-reduced-motion: no-preference) {
+    .about-link:hover .arrow {
+      transform: translateX(5px);
+    }
   }
 
   .about-link:focus-visible {

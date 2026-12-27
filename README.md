@@ -15,6 +15,8 @@ Kai Liu 的个人网站。
 
 ## 本地开发
 
+安装依赖后，运行 `npm run verify` 验证两端构建。预览会先重新构建。详见[本地质量检查](docs/development.md#日常质量检查)。
+
 ```bash
 fnm use 24
 npm ci

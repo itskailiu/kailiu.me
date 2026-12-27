@@ -75,3 +75,17 @@
 - 不擅自修改认证、安全及部署架构。
 - 未经确认不得发布破坏性变更。
 - AI 编程工具同样遵守上述规范。
+
+## 日常质量检查
+
+在 macOS 或 Linux 使用项目指定的 Node.js 24。首次使用或锁文件改变后执行 `npm ci`，按需运行以下命令。
+
+| 命令 | 作用 |
+|---|---|
+| `npm run dev` | 开发服务器，国内路径用 `DEPLOY_TARGET=cn npm run dev` |
+| `npm run check` | `astro check` 同步类型并检查 .astro 模板，`tsc --noEmit` 检查 TypeScript |
+| `npm run build:both` | 先国际版，后国内版，任一失败即停 |
+| `npm run preview`、`npm run preview:cn` | 按当前目标或指定国内版先构建再预览。国际版需取消终端遗留的 DEPLOY_TARGET=cn |
+| `npm run verify` | 运行检查、测试和两端构建。两套产物分别核对首页和 About 的往返、跨站入口、邮件、标题、图标及 canonical。 |
+
+[质量工作流](../.github/workflows/quality.yml) 在拉取请求或手动选择时执行，只读仓库，不使用发布密钥。国内发布仍由独立工作流控制。构建体积是磁盘字节数，不代表网络耗时或首屏传输量。

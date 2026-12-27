@@ -73,3 +73,7 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## 本地质量检查
+
+按 [开发规范](docs/development.md) 准备环境后执行 `npm run verify`，并检查 `git diff --check`。 独立质量检查不发布。分别记录实际通过、失败和未执行的项目。
