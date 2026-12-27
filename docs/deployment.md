@@ -24,4 +24,4 @@
 
 ## 最近一次发布记录
 
-2026-12-27，`3707c39` 的 [Cloudflare Pages](https://github.com/itskailiu/kailiu.me/runs/160873486893) 和[国内发布](https://github.com/itskailiu/kailiu.me/actions/runs/52029833179) 均成功。国内 HTTPS 抽查首页和 About 均为 200，首页包含减少动态效果适配。后续版本按[运维说明](operations.md)复查。
+功能基线 `3707c39`（2026-12-27）的 [Cloudflare Pages](https://github.com/itskailiu/kailiu.me/runs/160873486893) 和[国内发布](https://github.com/itskailiu/kailiu.me/actions/runs/52029833179) 均成功；后续 `main` 上的纯文档提交在 Cloudflare Pages 正常重构建通过、国内工作流按路径规则跳过。2026-12-28 在清理历史分支后的干净 `main` 基线上通过四仓 `verify-sites.sh` 联合回归（含 56 组跨站布局检查），公网 HTTPS 抽查国际与国内的首页及 About 均为 200。后续版本按[运维说明](operations.md)复查。

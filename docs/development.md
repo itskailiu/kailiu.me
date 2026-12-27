@@ -22,7 +22,7 @@
 
 ## 提交与验证
 
-1. 从核对过的 `main` 建短期分支，如 `feature/`、`fix/`、`refactor/`、`docs/` 或 `chore/`。先验国际版，再按同样场景检查国内版。
+1. 从核对过的 `main` 建短期分支，如 `feature/`、`fix/`、`refactor/`、`docs/` 或 `chore/`，合并验收后及时清理已合并分支，使本地与远端保持单主线 `main`。先验国际版，再按同样场景检查国内版。
 2. 按改动更新专题文档和[变更记录](../CHANGELOG.md)，核对 `git diff --check`、`git status -sb` 和 `git diff --cached`。精确暂存，提交采用 `type: description`。
 3. 只把源码和必要配置纳入提交。`dist/`、`dist-cn/` 和 `node_modules/` 由命令生成。`.env.example` 仅放占位值。日常文档修改无需更新包版本或重打已有标签。
 4. [质量工作流](../.github/workflows/quality.yml)由拉取请求或手动触发，执行 `npm ci` 和 `npm run verify`。直接推送主线时不能依赖它代跑完整检查。经授权后再合并或发布，分别核对[两端结果](deployment.md)。
