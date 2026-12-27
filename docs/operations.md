@@ -1,46 +1,23 @@
-# 运维与回滚
+# Me 验收与问题定位
 
-## 本地开发
+## 预览与验收
 
-    npm ci
-    npm run dev
+运行 `npm run verify` 后，按需先后使用 `npm run preview` 和 `npm run preview:cn`。国际预览前取消残留的 `DEPLOY_TARGET=cn`。两个命令都会重新构建，结束一个预览后再启动另一个。
 
-## 构建验证
+1. 对照[路径表](architecture.md)从首页进入 About，再返回。检查两种图标文件和页面 HTML 中的规范链接。
+2. 查看 Dev 与 Ours 的目标地址。国内单站预览只提供本站产物，其他站和门户链接应在集成环境验证。
+3. 对照[视觉验收](design.md)检查两页。线上国内版另看页脚备案、链接和图标。
 
-    npm run verify
-    npm run preview:cn -- --host 127.0.0.1
-    git diff --check
+## 常见问题
 
-国内预览从对应的带前缀路径进入。Astro 预览用于校验构建及导航，线上身份认证、域名和入口设置按对应平台验证。
+| 现象 | 优先检查 |
+|---|---|
+| 国内点击 About 回到域名根目录 | 是否使用 `BASE_URL`，构建是否选中 `cn` |
+| About 能打开但外链指向错误 | [链接数据](../src/pages/about.astro)中的目标判断和构建目录 |
+| 两页图标或 canonical 同时错误 | [共享页面头](../src/components/PageHead.astro)与[构建配置](../astro.config.mjs) |
+| 只有一页主题或页脚异常 | 对应布局和样式文件，再查页面内局部样式 |
+| 仅一端没有更新 | 按相同提交分别查 Cloudflare Pages 和 GitHub Actions，确认是否被路径条件跳过 |
 
-## 部署检查
+## 回滚
 
-常规发布由现有流水线完成，首先在平台核对提交和任务状态。若国内构建或同步失败，再核对工作流具体步骤、部署账户目录及 Nginx 路径配置。
-
-    gh run list --workflow deploy-cn.yml --limit 5
-
-国际版部署结果通过 Cloudflare 控制台检查。
-
-## 故障排查
-
-- 检查最近一次 Git 提交。
-- 检查构建及部署日志。
-- 检查 BASE_URL 与资源路径。
-- 检查实际部署版本。工作流的 rsync 无 `--delete`，删除或更换路由和资源后需核对远端旧文件。
-- 检查浏览器缓存及系统外观设置。
-
-## 仓库与依赖
-
-已忽略 `.env`、`.env.*`、`.dev.vars*` 和 `.wrangler/`，`.env.example` 仅保存占位示例。 构建目录及 `node_modules/` 已忽略。部署凭证由工作流的 Secrets 注入，VCS 忽略规则仅约束未跟踪文件。依赖以 lockfile 安装，发版需要依赖安全结论时查询可访问的公告或 npm registry。
-
-## 版本回滚
-
-使用 git log 和 git show 定位变更。
-已发布的错误提交优先通过 git revert 撤销。
-重新测试、发布并验证两个部署环境。
-
-禁止直接修改服务器上的构建产物。
-
-## 路径变更
-
-对照变更前后的国内构建目录，检查改名或删除的页面、图片和带散列的资源。用 `git diff --name-status --diff-filter=DR main...HEAD` 辅助核对已提交的源码变化。现有同步保留远端多余文件，逐条确定旧链接应保留、重定向或下线。不要根据本地列表直接清空远端。
+在本仓库运行 `gh run list --workflow deploy-cn.yml --limit 5` 查看国内任务。先定位出错提交和影响页面，优先 `git revert`，本地验证并获授权后重新发布。改名或删除文件要另核对国内旧路径，现有同步保留远端多余文件。不要在构建目录或线上直接补改。

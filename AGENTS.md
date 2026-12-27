@@ -16,7 +16,7 @@
 - 不覆盖用户已有的未提交修改。
 - 每次提交围绕一个明确目标。
 - 提交前检查代码差异与暂存范围。
-- 未经用户授权不得合并、推送或发布。国内发布跳过纯工程文档与仅本工作流的改动。Cloudflare 仍可能构建。
+- 未经用户授权不得合并、推送或发布。国内自动部署跳过仅涉及 `docs/**`、根目录 `*.md` 和 `.github/workflows/deploy-cn.yml` 的推送。Cloudflare 仍可能构建。
 - 禁止擅自强制推送、删除分支或重写历史。
 - 已发布的错误修改优先使用 git revert 回滚。
 
@@ -59,13 +59,13 @@
 
 ## 本地开发
 
-在仓库根目录运行 `npm run dev`。国内前缀测试使用 `DEPLOY_TARGET=cn npm run dev`。
+采用 Node.js 24，使用 `npm ci` 按锁文件安装。在仓库根目录运行 `npm run dev`。国内前缀测试使用 `DEPLOY_TARGET=cn npm run dev`。
 
-## Documentation
+## Astro 参考资料
 
-Full documentation: https://docs.astro.build
+[Astro 文档](https://docs.astro.build/)
 
-Consult these guides before working on related tasks:
+处理相关改动前查阅对应指南。
 
 - [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
 - [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
@@ -76,4 +76,4 @@ Consult these guides before working on related tasks:
 
 ## 本地质量检查
 
-按 [开发规范](docs/development.md) 准备环境后执行 `npm run verify`，并检查 `git diff --check`。 独立质量检查不发布。分别记录实际通过、失败和未执行的项目。
+按 [开发规范](docs/development.md) 准备环境后执行 `npm run verify`，并检查 `git diff --check`。独立质量检查不发布。分别记录实际通过、失败和未执行的项目。

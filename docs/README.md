@@ -1,15 +1,15 @@
-# 工程文档
+# Me 维护索引
 
-| 文档 | 职责 |
+| 想解决的问题 | 入口 |
 |---|---|
-| [architecture](architecture.md) | 技术架构及模块职责 |
-| [development](development.md) | 本地开发、Git 与版本管理 |
-| [deployment](deployment.md) | 构建、部署和外部配置证据 |
-| [operations](operations.md) | 验证、排错与回滚 |
-| [design](design.md) | 视觉设计、主题和响应式 |
+| 改自我介绍、页眉页脚或站点元数据 | [页面与模块](architecture.md) |
+| 本地运行、类型检查、回归和提交 | [开发与测试](development.md) |
+| 区分两套布局、主题和动效 | [视觉与响应式](design.md) |
+| 国际版和国内版各自生成什么、何时上线 | [构建与部署](deployment.md) |
+| 导航错误、图标异常、发布回退 | [排查与回滚](operations.md) |
 
-变更先更新负责该技术事实的文档。普通修改通过 Git 提交追踪，重要变更记入 [CHANGELOG](../CHANGELOG.md)。独立记录仅在有持续维护价值时放入 `decisions/`、`changes/` 或 `notes/`。历史材料保留当时上下文，现行工程以源码和上表为准。
+## 历史记录
 
-## 历史归档
+[变更记录](../CHANGELOG.md) · [2026-10-15 项目交接](archive/2026-10-15-project-handoff.md)
 
-- [2026-10-15 项目交接记录](archive/2026-10-15-project-handoff.md) 保留当时的路径、部署和分支信息。
+交接资料保留当时的目录和部署情况。现行操作以本页上方的专题文档和对应源码为准。

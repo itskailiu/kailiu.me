@@ -1,34 +1,27 @@
-# 部署说明
+# Me 构建与部署
 
-[astro.config.mjs](../astro.config.mjs) 静态构建，按 `DEPLOY_TARGET === 'cn'` 选择站点地址、`base` 和 `outDir`。`BASE_URL` 由 Astro 从 `base` 派生，供布局和导航取用。配置和 lockfile 以 Git 为准。
+[Astro 配置](../astro.config.mjs)只在 `DEPLOY_TARGET=cn` 时启用国内目标。两端均由 Astro 生成静态文件。`base` 决定浏览器路径，`outDir` 决定本地目录。
 
-| 构建 | 本地命令 | 输出 | 部署入口 |
+| 目标 | 显式指定目标的构建命令 | 输出 | 浏览器入口 |
 |---|---|---|---|
-| 国际 | `npm run build` | `dist/` | `https://kailiu.me/` |
-| 国内 | `DEPLOY_TARGET=cn npm run build` | `dist-cn/` | `https://itskai.cn/me/` |
+| 国际主站 | `DEPLOY_TARGET=intl npm run build` | `dist/` | [kailiu.me](https://kailiu.me/) |
+| 国内版 | `npm run build:cn` | `dist-cn/` | [itskai.cn/me/](https://itskai.cn/me/) |
 
-`.node-version` 与国内 CI 选择 Node.js 24，`package.json` 的最低版本声明为 `>=22.23.4`。Astro 声明 `^7.3.8`，`package-lock.json` 锁定 `7.4.14`；该 Astro 包要求 Node.js `>=22.23.4`，与项目声明下限一致。当前本地和国内 CI 使用 Node.js 24。用 `npm ci` 安装锁定依赖。
+从 [package.json](../package.json) 和 [锁文件](../package-lock.json) 可查依赖。当前 Astro 声明为 `^7.3.8`，锁定 `7.4.14`。本地与国内 CI 使用 Node.js 24，运行 `npm ci` 安装。国际构建机版本以该次平台日志为准。
 
-## 国际部署
+## 两条独立的发布路径
 
-2026-12-12 在 Cloudflare 控制台核对，Pages 项目 `me` 连接本项目 GitHub 仓库，生产分支 `main` 自动部署，命令 `npm run build`，输出 `dist`，绑定 `kailiu.me`，当时生产页面记录为 `4f84bd2`。当前仓库无 Pages 配置或国际发布工作流。构建机器实际 Node.js 版本仍需查对应构建日志。历史状态见[交接记录](archive/2026-10-15-project-handoff.md)。
+- **国际版**由 Cloudflare Pages 项目 `me` 连接本仓库 `main`，构建命令为 `npm run build`，输出目录 `dist`。Git 连接、域名与构建设置在平台维护。
+- **国内版**由[本仓库工作流](../.github/workflows/deploy-cn.yml)在 Ubuntu 24.04 上安装依赖、构建国内目标、校验产物，再经严格主机校验的 SSH 和 `rsync -rtv` 同步 `dist-cn/` 内容。国内门户负责导航，网关统一添加备案信息。
 
-## 国内部署
+国内工作流监听 `main` 推送，也可手动触发，部署任务限 `refs/heads/main`。仅涉及 `docs/**`、根目录 `*.md` 和 `.github/workflows/deploy-cn.yml` 的推送跳过国内部署。其他路径如测试文件和质量工作流不在此排除范围。Cloudflare 按平台设置独立判断。
 
-[deploy-cn.yml](../.github/workflows/deploy-cn.yml) 响应推送 `main` 或人工触发，部署 Job 只在 `refs/heads/main` 执行，使用 Ubuntu 24.04、Node.js 24、`npm ci` 和国内构建命令。工作流检查入口、About 和两种 favicon，然后用 `rsync -rtv` 经 SSH 同步 `dist-cn/` 到远端部署账户的 `./`。
+## 国内任务的实际检查
 
-主机、用户、部署密钥与已知主机公钥来自四个 `ECS_*` Secrets。工作流限制临时凭证文件权限，严格校验 SSH 主机身份，退出时清理。
+工作流确认 `index.html`、`about/index.html`、`favicon.svg` 和 `favicon.ico` 均非空。链接、元数据和主题回归由 `npm run verify` 另行验证。
 
-## 国内门户及核验范围
+部署账户由 Actions Secrets 提供。同步目标为该账户的 `./`，无 `--delete`。删除或改名后需另查旧文件。公开文档只记录可公开的接口和操作，生产主机信息单独保管。
 
-[门户架构记录](https://github.com/itskailiu/itskai.cn/blob/main/docs/architecture.md) 将 `/me/` 映射到 `/srv/itskai-preview/me`。门户与子站各自发布。国内 Nginx 按[上线记录](https://github.com/itskailiu/itskai.cn/blob/main/docs/changes/2026-12-08-production-launch.md) 使用 `sub_filter` 统一注入备案链接，站点源码无需重复添加。
+## 最近一次发布记录
 
-2026-12-12 核对 `4f84bd2` 的 [国内发布记录](https://github.com/itskailiu/kailiu.me/actions/runs/47661970234) 为成功。国际与国内首页均可访问，国内首页显示“蒙ICP备2026014287号-1”并链接工信部。未直接核验 ECS 当前目录、账户限制和 Nginx 生效配置。
-
-推送 GitHub `main` 后两端独立运行。国内发布按下文的路径规则跳过纯文档变更。按同一提交核对平台状态，见[运维与回滚](operations.md)。
-
-## 2026-12-22 国内核验
-
-[Actions 50847181776](https://github.com/itskailiu/kailiu.me/actions/runs/50847181776) 对应主分支 `ace888d`，执行成功。经生产机本地 HTTPS 检查，`/me/` 匿名返回 200。该检查不覆盖国际平台、浏览器交互或逐文件比对。
-
-国内发布跳过仅涉及 `docs/**`、根目录 Markdown 和 `.github/workflows/deploy-cn.yml` 的推送。正文等 src 文件仍触发。工作流变更可在 main 手动验证，Cloudflare 单独按平台设置执行。
+2026-12-27，`3707c39` 的 [Cloudflare Pages](https://github.com/itskailiu/kailiu.me/runs/160873486893) 和[国内发布](https://github.com/itskailiu/kailiu.me/actions/runs/52029833179) 均成功。国内 HTTPS 抽查首页和 About 均为 200，首页包含减少动态效果适配。后续版本按[运维说明](operations.md)复查。

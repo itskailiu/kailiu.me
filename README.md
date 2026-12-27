@@ -1,61 +1,25 @@
-# kailiu.me
+# kailiu.me · 个人主页
 
-Kai Liu 的个人网站。
+Kai Liu 的个人网站。首页提供简短介绍，About 介绍本人并连接开发者网站与生活档案。
 
-基于 Astro 构建的静态网站，目前提供个人主页和 About 页面，后者通往 Dev 与 Ours。
+| 页面 | 国际主站 | 国内版 |
+|---|---|---|
+| 首页 | [kailiu.me](https://kailiu.me/) | [itskai.cn/me/](https://itskai.cn/me/) |
+| About | [个人介绍](https://kailiu.me/about/) | [个人介绍](https://itskai.cn/me/about/) |
 
-## 技术栈
-
-- Astro
-- TypeScript
-- HTML / CSS
-- Node.js 24
-- npm
-- Cloudflare Pages / 阿里云 ECS
+两端共用本仓库的一份源码。先开发和验收国际主站，再核对国内版的路径、链接和资源。国际版由 Cloudflare Pages 托管，国内版由本仓库独立构建并部署。
 
 ## 本地开发
 
-安装依赖后，运行 `npm run verify` 验证两端构建。预览会先重新构建。详见[本地质量检查](docs/development.md#日常质量检查)。
+在仓库根目录使用 Node.js 24 和 npm。首次安装或锁文件变化后运行 `npm ci`。
 
 ```bash
-fnm use 24
 npm ci
 npm run dev
 ```
 
-本地访问：
+默认访问 [本地首页](http://localhost:4321/) 和 [About](http://localhost:4321/about/)，端口以终端输出为准。停止开发服务器后运行 `npm run verify` 检查类型、测试及两端产物。`npm run preview:cn` 重新构建国内版，在预览地址的 `/me/` 下查看。
 
-http://localhost:4321
+## 从哪里改\n\n[首页](src/pages/index.astro)和 [About](src/pages/about.astro) 各自使用布局。改两页共用的标题输出、canonical、图标或主题色时查看 [PageHead](src/components/PageHead.astro)。
 
-## 生产构建
-
-```bash
-npm run build
-```
-
-构建结果输出至 `dist/`。
-
-## 项目结构
-
-- `src/components/`：公共组件
-- `src/layouts/`：页面布局
-- `src/pages/`：网站页面
-- `src/styles/`：全局样式
-- `public/`：静态资源
-
-## 两端构建
-
-国际版输出至 `dist/`。国内版执行 `DEPLOY_TARGET=cn npm run build`，输出至 `dist-cn/`，部署前缀为 `/me/`。平台配置及证据范围见[部署说明](docs/deployment.md)。
-
-## 发布流程
-
-先验收 [kailiu.me](https://kailiu.me/) 的国际版，再核对 [itskai.cn/me/](https://itskai.cn/me/) 的国内适配。两端只维护本仓库一份源码。经授权推送 GitHub `main` 后，Cloudflare Pages 构建国际版，GitHub Actions 独立构建并发布国内版到阿里云 ECS。国内门户只提供导航。
-
-## 工程文档
-
-- [文档索引](docs/README.md)
-- [技术架构](docs/architecture.md)
-- [开发规范](docs/development.md)
-- [部署说明](docs/deployment.md)
-- [运维说明](docs/operations.md)
-- [设计规范](docs/design.md)
+[文档索引](docs/README.md) · [开发和测试](docs/development.md) · [部署](docs/deployment.md) · [更新记录](CHANGELOG.md)
